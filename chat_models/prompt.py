@@ -61,11 +61,13 @@ model = ChatHuggingFace(llm=llm,temperature=0.5)
 # for chunk in model.stream("Why do parrots have colorful feathers?"):
 #     print(chunk.text, end="|", flush=True)
 
-full = None  # None | AIMessageChunk
-for chunk in model.stream("What color is the sky?"):
-    full = chunk if full is None else full + chunk
-    print(full.text)
+# full = None  # None | AIMessageChunk
+# for chunk in model.stream("What color is the sky?"):
+#     full = chunk if full is None else full + chunk
+#     print(full.text)
 # st.header("Some Tool")
+res = model.invoke(prompt)
+print(res.content)
 
 # user_input = st.text_input("Enter your query here")
 
